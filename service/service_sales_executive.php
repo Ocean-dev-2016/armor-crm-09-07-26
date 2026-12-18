@@ -1878,7 +1878,7 @@ if ($is_valid_api_key) {
 					}
 				}
 				if ($ins) {
-					$where = "sales_executive_id='" . $_REQUEST['sales_id'] . "' AND isDelete=0";
+					$where = "sales_executive_id='" . $db->clean($_REQUEST['sales_id']) . "' AND isDelete=0 AND date >= CURDATE()"; // Perf: today only (was full history → heavy IO)
 					$dt = $db->rp_getData("salesexecutive_tracking", "*", $where);
 					$r = array();
 					if ($dt) {
