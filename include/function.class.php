@@ -2622,7 +2622,11 @@ class Functions extends Database
 				$message . "\n\n"
 			);
 		}
-		error_log($logMessage, 3, __DIR__ . '/../log/php_requests_' . date("d_M_Y") . '.log');
+		// Perf: log only MySQL errors; per-request logging caused heavy disk IO
+		if ($sql) {
+			error_log($logMessage, 3, __DIR__ . '/../log/php_requests_' . date("d_M_Y") . '.log');
+		}
+		return;
 
 		$data = json_encode(array("GET" => $_GET, "POST" => $_POST, "BODY_DATA" => file_get_contents('php://input'), "FILES_DATA" => $_FILES));
 		// Log request information
